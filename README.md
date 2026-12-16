@@ -1,50 +1,79 @@
-# Choice Equity Broking — Competitive Intelligence Platform
+# Choice Equity Broking — AI-Powered Competitive Intelligence Platform
 
-**Enterprise Competitive Benchmarking, Unit-Economics Diagnosis & Grounded AI Decision-Support for Retail Stockbroking**
+**Turning Fragmented Stockbroking Filings, Pricing Schedules, and Exchange Complaints into Grounded, Choice-First Executive Decisions with Google Gemini**
 
 [![Live Platform](https://img.shields.io/badge/Live%20Platform-choice--broking--intel--2026.netlify.app-1D4ED8?style=flat-square)](https://choice-broking-intel-2026.netlify.app)
+[![AI Engine](https://img.shields.io/badge/AI%20Core-Gemini%20(Grounded%20RAG%20%2B%20Fallback)-059669?style=flat-square)](#2-how-ai-helps-choice-management-make-decisions)
 [![Frontend](https://img.shields.io/badge/Frontend-React%2018%20%C2%B7%20TypeScript%20%C2%B7%20Vite%206-0F172A?style=flat-square)](#6-technical-architecture--deployment)
-[![AI Engine](https://img.shields.io/badge/AI%20Analyst-Google%20Gemini%20(Serverless)-059669?style=flat-square)](#3-how-ai-surfaces--synthesizes-competitive-intelligence)
 
-[Live Dashboard](https://choice-broking-intel-2026.netlify.app) · [Executive Diagnosis](#1-executive-diagnosis) · [Competitive Benchmarks](#2-competitive-benchmark-summary-fy24--mar-2026) · [AI Architecture](#3-how-ai-surfaces--synthesizes-competitive-intelligence) · [Strategic Roadmap](#4-strategic-turnaround-roadmap) · [Deployment Guide](#6-technical-architecture--deployment)
+[Live Dashboard](https://choice-broking-intel-2026.netlify.app) · [How AI Helps](#1-why-ai-first-competitive-intelligence) · [AI Decision Engine](#2-how-ai-helps-choice-management-make-decisions) · [Business Diagnosis](#3-executive-business-diagnosis-ai-synthesized) · [Peer Benchmarks](#4-verified-competitive-benchmarks-fy24--mar-2026) · [Strategic Roadmap](#5-strategic-turnaround-roadmap) · [Deployment](#6-technical-architecture--deployment)
 
 ---
 
-## Overview
+## 1. Why AI-First Competitive Intelligence
 
-This platform is an end-to-end competitive intelligence system built from **Choice Equity Broking's** perspective against India's four largest retail broking platforms: **Zerodha**, **Groww**, **Angel One**, and **Upstox**.
+Traditional competitive dashboards stop at static tables—leaving leadership, strategy teams, and analysts to manually cross-reference investor filings, tariff schedules, MTF borrowing slabs, branch directories, and NSE complaint logs.
 
-Rather than presenting five isolated company profiles, **Choice** serves as the fixed benchmark across every chart, difference calculation, interactive pricing simulator, geographical map, customer sentiment module, and AI-assisted management brief.
+This platform places a **Choice-First AI Business Analyst (Google Gemini via Serverless Functions)** on top of an audited dataset comparing **Choice Equity Broking** against **Zerodha**, **Groww**, **Angel One**, and **Upstox**—converting raw market facts into decision-ready consulting briefs in seconds.
 
-| Engagement Dimension | Scope Covered |
+| Traditional Static Dashboard | Choice AI-Powered Intelligence Platform |
 |---|---|
-| **Benchmark Entity** | Choice Equity Broking Pvt. Ltd. *(Subsidiary of Choice International Ltd.)* |
-| **Peer Set** | Zerodha, Groww, Angel One, Upstox |
-| **Observation Window** | FY24 – FY25 Financials · Mar 2024 – Mar 2026 NSE Active Clients · FY25–FY26 NSE Complaints |
-| **Core Deliverables** | 10-Module Interactive Web Platform, Live Serverless Gemini AI Analyst, Clean Source Archive |
-| **Production Environment** | https://choice-broking-intel-2026.netlify.app |
+| Readers hunt manually across separate revenue, pricing, map, and complaint tabs | **One natural-language query** pulls matching facts across all domains into a single executive brief |
+| AI chatbots often invent numbers or blend incompatible financial scopes | **Retrieval-grounded AI** reads only audited project records, separates consolidated vs. standalone scopes, and refuses to guess missing numbers |
+| Recommendations sit as generic bullets disconnected from real metrics | Every AI answer links **Choice Position → Peer Benchmark → Evidence → Gap → Action → Target KPI** |
+| Stops working if an external LLM API times out or hits quota limits | **Dual-engine continuity** seamlessly falls back to a deterministic verified-data rule engine with zero downtime |
 
 ---
 
-## 1. Executive Diagnosis
+## 2. How AI Helps Choice Management Make Decisions
 
-### Where the Business Stands
-Choice International Ltd. already operates meaningful national infrastructure (**`210+` offices across `20–24` states**, **`67,000+` Choice Business Associates**, **`>10.86 Lakh` registered demat accounts**, **`₹5,577 Cr` Wealth AUM**, and **`₹93 Cr` insurance premium**).
+### A. Retrieval-Grounded AI Decision Pipeline
 
-However, Choice faces a **conversion, pricing-competitiveness, and trust gap** in retail broking:
+```mermaid
+flowchart LR
+    Q["Management / Analyst Query"] --> R["Domain Context Retriever<br/>(retrieveVerifiedContext)"]
+    R -->|Selects Verified Financials, Tariffs,<br/>Products, Geography & Complaints| S["Serverless AI Gateway<br/>(netlify/functions/analyst.ts)"]
+    S -->|Server-Only GEMINI_API_KEY +<br/>Comparability & Grounding Rules| G["Google Gemini<br/>(gemini-3.5-flash-lite / flash-latest)"]
+    G -->|Structured JSON + 18s Timeout| V{"isValidStructuredResponse()"}
+    V -->|Verified Structure| LIVE["Live Gemini AI (Grounded)<br/>6-Part Choice-First Brief"]
+    V -->|429 / Timeout / Malformed / Offline| FB["Verified Data Engine (Fallback)<br/>Deterministic Grounded Brief"]
+```
 
-1. **Demat-to-Active Client Bottleneck:** Only **`~22%`** (`2.40 Lakh`) of Choice's `>10.86 Lakh` demat accounts traded on the NSE in March 2025 (**`0.49%` NSE market share**, rising to `2.53 Lakh` in March 2026), leaving **`~8.4 Lakh` inactive accounts**.
-2. **Scale & Net Margin Deficit:** Choice International consolidated FY25 revenue (`₹921.7 Cr`, `+21.4% YoY`) and PAT (`₹162.7 Cr`, `17.65%` margin) trail **Angel One** (`₹5,238 Cr` revenue, `₹1,172 Cr` PAT, `22.37%` margin) and digital leaders **Zerodha** (`48.03%` margin) and **Groww** (`44.85%` margin).
-3. **Commercial & App Friction:** Standard `0.20%` delivery brokerage, `₹25/lot` standard options pricing (alongside `₹20` discount plans), `~18.00% p.a.` MTF borrowing rates, a `4.1★` mobile app rating, and a `0.1021%` FY26 NSE complaint ratio drive avoidable churn—even while Choice holds real advantages in **Free OpenAPI**, **`₹200/yr` AMC**, and **`~₹10–15 + GST` DP sell fees**.
+### B. How AI Solves Real Business Questions for Choice
+
+| What Leadership / Reviewers Ask | What Data AI Retrieves Automatically | How AI Turns It Into a Business Decision |
+|---|---|---|
+| *"Why is Zerodha more competitive than Choice in brokerage?"* | Standard `0.20%` vs `₹0` delivery, `₹25/lot` options vs `₹20`, `~18%` vs `14.60%` MTF, `₹200` vs `₹300` AMC, Free OpenAPI | Quantifies the exact `₹200` gap on a `₹1L` delivery trade & `+340 bps` MTF spread, then recommends a FinX `₹0`/`₹20` delivery tier + `~14.9%` MTF slab |
+| *"How can Choice compete with Groww in customer acquisition?"* | `2.40L` active / `0.49%` share out of `>10.86L` demat accounts vs Groww `130.2L` (`26.46%`), `4.1★` vs `4.8★`, `₹0` Groww AMC | Pinpoints Choice's `~22%` demat activation bottleneck (`~8.4L` dormant accounts) and prescribes a 3-step Direct MF + SIP onboarding flow & Year-2 AMC waivers |
+| *"What features does Angel One offer that Choice should consider?"* | Angel One `75.8L` active, `4.4★` app, `ARQ Prime`, `0.0159%` FY26 complaints vs Choice `0.1021%`, `4.1★`, `₹5,577 Cr` Wealth AUM | Benchmarks Angel One's turnaround (halving NSE complaints YoY) and prescribes market-open stability fixes + self-serve support automation |
+| *"How does Choice compare with Upstox in customer experience?"* | Choice `4.1★` / `0.1021%` FY26 complaints vs Upstox `4.3★` / `0.0431%`, plus MouthShut & Play Store recurring themes | Highlights Choice's `2.4x` higher FY26 complaint ratio while warning from Upstox's YoY client drop (`27.5L → 20.36L` Chittorgarh base) that fee surprises accelerate churn |
+| *"Which cities should Choice target to compete with Angel One?"* | `210+` Choice offices across `20–24` states (incl. Tier-2 hubs), Angel One `10,000+` APs, missing city client counts (`Insufficient Data`) | Stops blind branch capex: clarifies Choice CBA vs Angel One AP comparability limits and recommends internal KYC pincode validation before opening new hubs |
+
+### C. Enterprise AI Trust & Governance Controls
+
+1. **Zero-Hallucination Refusal Rule:** Prompting and retrieval logic strictly forbid inventing figures. Queries asking for undisclosed data (e.g., city-wise customer counts, FY25 Choice Equity Broking standalone PAT, or headcounts) explicitly return **`"Insufficient verified data to answer this question"`**.
+2. **Financial & Partner Scope Locks:** AI system instructions enforce separating **Choice International Consolidated** (`₹921.7 Cr` rev / `₹162.7 Cr` PAT) from **Choice Equity Broking Standalone** (`₹349.47 Cr` FY24 rev), and prevent treating multi-product Choice CBA vs. broking-only Angel One AP comparisons as verified proof.
+3. **Strict Schema Enforcement:** Every Gemini response is parsed and verified server-side (`isValidStructuredResponse`) across all 6 mandatory executive fields before rendering; malformed or timed-out calls trigger the deterministic verified-data fallback ([aiAnalystEngine.ts](src/utils/aiAnalystEngine.ts)).
+4. **Transparent Review Classifier (`Module 07`):** Distinct from generative Gemini reasoning, customer feedback CSV analysis ([reviewAnalyzer.ts](src/utils/reviewAnalyzer.ts)) runs transparent **star-rating and keyword-matching rules** (not ML/NLP) with explicit disclosure of the small built-in Choice sample (`2` MouthShut excerpts).
+
+---
+
+## 3. Executive Business Diagnosis (AI-Synthesized)
+
+Using the platform's verified metrics and AI synthesis, Choice's competitive position comes down to **three structural insights**:
+
+- **Reach Is Not the Problem — Activation Is:** Choice already spans **`210+` offices** across **`20–24` states**, **`67,000+` CBAs**, and **`>10.86 Lakh` demat accounts**, yet only **`~22%`** (`2.40 Lakh`) traded on the NSE in March 2025 (`0.49%` share; `2.53 Lakh` in March 2026). Converting existing `~8.4 Lakh` dormant sign-ups is far cheaper than buying new users via ads.
+- **Strong Under-Promoted Moats Exist:** Choice beats Groww (`~₹499/mo` Trade API) and Zerodha live-data Connect (`₹500/mo`) on **Free OpenAPI**, beats Zerodha/Upstox (`₹300`) and Angel One (`₹240`) on **`₹200/yr` AMC**, and offers **`~₹10–15 + GST` DP sell charges** (vs `₹20 + GST` at Groww, Angel One, and Upstox) alongside Wealth (`₹5,577 Cr` AUM), Insurance (`₹93 Cr`), and NBFC (`~12%` revenue).
+- **Preventable Pricing & UX Friction Causes Churn:** Standard `0.20%` delivery brokerage, `₹25/lot` standard options fees, `~18.00%` MTF interest (`+301–340 bps` above Zerodha/Groww/Angel One), a `4.1★` app score, and a `0.1021%` FY26 NSE complaint rate (`6.4x–9.5x` above Angel One & Zerodha) push active traders to competitors.
 
 > [!IMPORTANT]
-> **Accounting & Entity Comparability Control:** Choice's FY25 revenue (`₹921.7 Cr`) and PAT (`₹162.7 Cr`) reflect **Choice International Ltd. Parent Consolidated** across broking (`~62%`), NBFC lending (`~12%`), wealth, and insurance—whereas Choice Equity Broking's FY24 standalone revenue was `₹349.47 Cr` (`₹89.12 Cr` PBT). All dashboard tables surface explicit scope warnings rather than comparing group consolidated totals silently against standalone broking entities.
+> **Comparability Note:** Choice's FY25 revenue (`₹921.7 Cr`) and PAT (`₹162.7 Cr`) reflect **Choice International Ltd. Parent Consolidated**, whereas Zerodha and Upstox operate primarily as broking businesses. Scope notes appear beside every financial table and AI financial summary.
 
 ---
 
-## 2. Competitive Benchmark Summary (FY24 – Mar 2026)
+## 4. Verified Competitive Benchmarks (FY24 – Mar 2026)
 
-### A. Financial Scale & NSE Market Share
+### Financial Scale & Market Share
 
 | Metric | **Choice** *(Benchmark)* | Zerodha | Groww | Angel One | Upstox |
 |---|---|---|---|---|---|
@@ -54,146 +83,83 @@ However, Choice faces a **conversion, pricing-competitiveness, and trust gap** i
 | **FY25 Net Margin** | `17.65%` *(Consol.)* | `48.03%` | `44.85%` | `22.37%` | `17.80%` |
 | **Revenue Growth (FY24→25)** | `+21.39%` | `+5.88%` *(vs standalone)* | `+28.97%` | `+22.61%` | `-7.86%` |
 | **NSE Active Clients (Mar 25)** | `2.40 Lakh` (`2.53L` Mar 26) | `78.80 Lakh` | `130.20 Lakh` | `75.80 Lakh` | `27.50 Lakh` |
-| **Active Client Growth (Mar 24→25)** | `+24.89%` | `+8.09%` | `+36.48%` | `+24.06%` | `+9.13%` |
-| **NSE Active Share (Mar 25)** | `0.49%` | `16.02%` | `26.46%` | `15.41%` | `5.59%` |
+| **Active Growth / NSE Share** | `+24.89%` / `0.49%` | `+8.09%` / `16.02%` | `+36.48%` / `26.46%` | `+24.06%` / `15.41%` | `+9.13%` / `5.59%` |
 
-### B. Product Economics, Pricing & Customer Trust
+### Product Economics, Pricing & Customer Trust
 
 | Parameter | **Choice** *(Benchmark)* | Zerodha | Groww | Angel One | Upstox |
 |---|---|---|---|---|---|
-| **Online Opening Fee** | `₹0` | `₹0` *(online indiv.)* | `₹0` | `₹0` | `₹0` |
-| **Demat AMC (Year 2+)** | `₹200 + GST` | `₹300 + GST` | `₹0` *(Lifetime)* | `₹240 + GST` | `₹300 + GST` |
+| **Online Opening / AMC (Yr 2+)** | `₹0` / `₹200 + GST` | `₹0` / `₹300 + GST` | `₹0` / `₹0 Lifetime` | `₹0` / `₹240 + GST` | `₹0` / `₹300 + GST` |
 | **Equity Delivery** | `0.20%` *(standard)* | `₹0` *(Free)* | `₹20` or `0.1%` *(min ₹5)* | `₹20` or `0.1%` *(min ₹5)* | `₹20` or `2.5%` *(cap ₹20)* |
-| **Equity Intraday** | `0.02%` *(₹20 discount)* | `₹20` or `0.03%` | `₹20` or `0.1%` | `₹20` or `0.1%` *(min ₹5)* | `₹20` or `0.1%` |
-| **Options / F&O** | `₹25/lot` std *(₹20 disc.)* | `₹20/order` | `₹20/order` | `₹20/order` | `₹20/order` |
-| **DP Sell Charge** | `~₹10–15 + GST` | `₹13 + GST` | `₹20 + GST` | `₹20 + GST` | `₹20 + GST` |
-| **MTF Interest Rate** | `~18.00% p.a.` | `~14.60% p.a.` | `~14.95% p.a.` | `~14.99% p.a.` | `~18.25% p.a.` |
+| **Intraday / Options** | `0.02%` / `₹25/lot` *(₹20 disc.)* | `₹20` or `0.03%` / `₹20` | `₹20` or `0.1%` / `₹20` | `₹20` or `0.1%` / `₹20` | `₹20` or `0.1%` / `₹20` |
+| **DP Sell / MTF Rate** | `~₹10–15` / `~18.00% p.a.` | `₹13` / `~14.60% p.a.` | `₹20` / `~14.95% p.a.` | `₹20` / `~14.99% p.a.` | `₹20` / `~18.25% p.a.` |
 | **Trading APIs (Algo)** | **Free OpenAPI** | Free orders / `₹500/mo` data | `~₹499/mo` Trade API | Free SmartAPI | Free Developer API |
-| **Google Play Rating** | `4.1★` *(22.9K)* | `4.4★` *(3.97L)* | `4.8★` *(26.1L)* | `4.4★` *(19.7L)* | `4.3★` *(5.01L)* |
-| **FY26 NSE Complaint Rate** | `0.1021%` | `0.0107%` | `0.0113%` | `0.0159%` | `0.0431%` |
+| **Play Store / FY26 Complaints** | `4.1★` / `0.1021%` | `4.4★` / `0.0107%` | `4.8★` / `0.0113%` | `4.4★` / `0.0159%` | `4.3★` / `0.0431%` |
 
 ---
 
-## 3. How AI Surfaces & Synthesizes Competitive Intelligence
-
-Competitive intelligence across Indian broking is typically fragmented across quarterly investor filings, exchange complaint monitors, pricing PDFs, and mobile app stores. This platform embeds a **Retrieval-Grounded AI Business Analyst (Module `09`)** so executives, analysts, and interviewers can query cross-domain data in plain English and receive an auditable brief in seconds.
-
-### End-to-End Grounded AI Pipeline
-
-```mermaid
-flowchart LR
-    Q["User Management Query"] --> R["Context Retriever<br/>(retrieveVerifiedContext)"]
-    R -->|Matching Metrics, Scope Notes & Sources| F["Netlify Serverless Function<br/>(/.netlify/functions/analyst)"]
-    F -->|Server-Only GEMINI_API_KEY| G["Google Gemini<br/>(gemini-3.5-flash-lite / flash-latest)"]
-    G -->|JSON Output + 18s Timeout Guard| V{"Schema & Grounding<br/>Validation"}
-    V -->|Valid| UI1["Live Gemini AI (Grounded)<br/>6-Part Structured Brief"]
-    V -->|Timeout / 429 / Error / Unconfigured| FB["Verified Data Engine<br/>(generateChoiceFirstAnalysis)"]
-    FB --> UI2["Verified Data Engine (Fallback)<br/>6-Part Deterministic Brief"]
-```
-
-### Core Capabilities & Guardrails
-
-1. **Targeted Context Retrieval ([aiAnalystEngine.ts](src/utils/aiAnalystEngine.ts)):**
-   `retrieveVerifiedContext()` dynamically extracts only the relevant verified records from [verifiedData.ts](src/data/verifiedData.ts) (gap items, FY24–FY25 financials, pricing/MTF tiers, product matrix, branch geography, Play Store ratings, and Chittorgarh FY25–FY26 complaints) before sending context to the LLM.
-2. **Choice-First Executive Output Structure:**
-   Every response is strictly structured into six management blocks:
-   - *Choice's Current Position*
-   - *Competitor Comparison*
-   - *Supporting Evidence (with exact metrics & sources)*
-   - *Identified Competitive Gap*
-   - *Recommended Business Action & Commercial Relevance to Choice*
-   - *Key Metric (`KPI`) to Track*
-3. **Zero-Hallucination & Comparability Enforcement ([analyst.ts](netlify/functions/analyst.ts)):**
-   - Queries requiring undisclosed figures (such as city-by-city client counts, FY25 standalone broking PAT, or employee headcounts) explicitly return **`"Insufficient verified data to answer this question"`**.
-   - Consolidated group financials and standalone broking figures are kept distinct, and Choice CBA vs. Angel One AP productivity is never cited as like-for-like proof.
-4. **High-Availability Rule Fallback:**
-   If Gemini returns `429`, times out (`18s`), fails schema validation (`isValidStructuredResponse`), or lacks an API key, the frontend smoothly renders the audited local rule engine (**`Verified Data Engine (Fallback)`**) without interruption.
+## 5. Strategic Turnaround Roadmap
 
 > [!NOTE]
-> **Customer Review Classifier Transparency (`Module 07`):** Separate from the Gemini AI Analyst, [reviewAnalyzer.ts](src/utils/reviewAnalyzer.ts) uses deterministic **star-rating and keyword-matching rules** (not ML/NLP) to categorize built-in samples (`2` Choice MouthShut excerpts) and user-uploaded CSV review files across *App Stability*, *Pricing & Hidden Fees*, *Customer Support*, *RM Disputes*, and *Onboarding & KYC*.
+> Target KPIs below are **proposed management targets — illustrative strategic objectives, not actual results or guaranteed forecasts**.
 
----
-
-## 4. Strategic Turnaround Roadmap
-
-> [!NOTE]
-> All target metrics below are **proposed management targets — illustrative strategic objectives, not actual results or guaranteed forecasts**.
-
-| Phase | Strategic Priority | Key Management Actions | Proposed Target KPI |
+| Horizon | Priority | Concrete Actions | Proposed Target KPI |
 |---|---|---|---|
-| **0–3 Months** | **1. App Stability & Trust** | Resolve 9:15–9:30 AM FinX freezes; display pre-order exact brokerage; audit RM sales scripts; deploy in-app complaint tracking | FinX rating `4.1★ → ≥4.5★`; NSE complaints `0.1021% → <0.03%` |
-| **3–6 Months** | **2. Pricing & MTF Reform** | Introduce a `₹0`/`₹20`-capped digital delivery plan + `~14.9%` tiered MTF pricing; highlight `₹200` AMC & lower DP charges | Self-serve delivery volume `+50%`; MTF book `+35% YoY` |
-| **6–12 Months** | **3. Demat & Partner Activation** | Activate `~8.4L` dormant demat accounts via 3-step Mutual Fund + SIP flows, instant partner QR links, and Free OpenAPI | Active client ratio `~22% → 40%+`; `5.0L+` NSE active clients |
-| **6–18 Months** | **4. Pincode-Led Tier-2 Activation** | Use internal KYC pincode demand to activate Choice's existing `210+` offices (incl. Coimbatore, Bhubaneswar, Guwahati, Chandigarh, Ludhiana) digitally | `2x` partner-led active broking clients; higher online revenue share |
-
----
-
-## 5. Platform Modules & Data Governance
-
-<details>
-<summary><strong>10 Interactive Modules & Analytical Safeguards (Click to Expand)</strong></summary>
-
-| # | Section | File | Key Features |
-|---|---|---|---|
-| `01` | Project Overview | `src/sections/OverviewSection.tsx` | Benchmark KPI cards & Leading/Lagging executive scorecard |
-| `02` | Competitor Overview | `src/sections/OverviewSection.tsx` | Business models, HQ, flagship apps & market roles |
-| `03` | Business Performance | `src/sections/BusinessPerformanceSection.tsx` | 4 comparison charts + collapsible financial & client delta table |
-| `04` | Products & Services | `src/sections/ProductsSection.tsx` | Feature matrix across APIs, MFs, Insurance/NBFC, Research, Bonds & US Stocks |
-| `05` | Pricing & Brokerage | `src/sections/PricingSection.tsx` | Live Brokerage & MTF cost simulators + peer-selectable tariff table |
-| `06` | Geographical Presence | `src/sections/GeographySection.tsx` | Interactive India SVG map (`IndiaBranchMap.tsx`), state filters & 17-hub directory |
-| `07` | Customer Experience | `src/sections/CustomerExperienceSection.tsx` | Play Store ratings, Chittorgarh complaint ratios, CSV analyzer & curated themes |
-| `08` | Gap Analysis & SWOT | `src/sections/GapAndSwotSection.tsx` | Status-filtered gap cards + evidence-tagged SWOT matrix |
-| `09` | AI Business Analyst | `src/sections/AiAnalystSection.tsx` | Live Gemini + verified fallback structured executive analyst |
-| `10` | Strategic Roadmap | `src/sections/RecommendationsSection.tsx` | 4 prioritized workstreams linking Problem, Evidence, Action & KPI |
-
-- **CBA vs. AP Comparability:** Choice CBAs distribute multi-product financial services whereas Angel One APs focus mainly on broking; any partner-productivity comparison is strictly flagged as *"Illustrative hypothesis — not directly comparable"*.
-- **Small-Sample Disclosure:** Built-in review metrics disclose the exact Choice sample (`2` reviews) and warn against generalizing small samples to the broader client base.
-
-</details>
+| **0–3 Months** | **1. App Stability & Trust** | Eliminate 9:15 AM FinX freezes; add pre-order exact fee previews; audit RM scripts; automate support tracking | FinX `4.1★ → ≥4.5★`; NSE complaints `0.1021% → <0.03%` |
+| **3–6 Months** | **2. Pricing & MTF Reform** | Introduce `₹0`/`₹20`-capped digital delivery plan + `~14.9%` tiered MTF pricing; highlight `₹200` AMC & lower DP fees | Self-serve delivery volume `+50%`; MTF book `+35% YoY` |
+| **6–12 Months** | **3. Demat & Partner Activation** | Convert `~8.4L` inactive demat accounts via 3-step Mutual Fund + SIP flows, QR partner links, and Free OpenAPI | Active ratio `~22% → 40%+`; `5.0L+` NSE active clients |
+| **6–18 Months** | **4. Pincode-Led Tier-2 Activation** | Score internal KYC pincode demand to activate Choice's existing `210+` offices (incl. Coimbatore, Bhubaneswar, Guwahati, Chandigarh, Ludhiana) digitally | `2x` partner-led active clients; higher online revenue share |
 
 ---
 
 ## 6. Technical Architecture & Deployment
 
-### Technology Stack
 - **Frontend:** React `^18.3.1`, TypeScript `~5.6.2`, Vite `^6.0.5`, Tailwind CSS `^4.0.0`, Recharts `^2.15.0`, Lucide React `^0.468.0`
-- **Serverless API:** Netlify Functions (`netlify/functions/analyst.ts`) → Google Gemini (`gemini-3.5-flash-lite`, fallback `gemini-flash-latest`)
+- **AI Serverless Runtime:** Netlify Functions ([netlify/functions/analyst.ts](netlify/functions/analyst.ts)) → Google Gemini (`gemini-3.5-flash-lite` with `gemini-flash-latest` fallback)
 
-### Local Development & Verification
+### Local Build & Verification
 ```bash
-npm ci                # Clean install from package-lock.json
-npx tsc --noEmit      # TypeScript verification
-npm run build         # Production build -> dist/
+npm ci                # Reproducible lockfile install
+npx tsc --noEmit      # TypeScript validation
+npm run build         # Production bundle -> dist/
 npm run dev           # Local Vite dev server (http://localhost:5173)
 ```
 
-### Production Security & Netlify Configuration
-`netlify.toml` builds via `npm run build`, publishes `dist/`, and deploys `netlify/functions/`.
-
-1. **Server-Side Key Isolation:** `GEMINI_API_KEY` is read exclusively from `process.env.GEMINI_API_KEY` inside [analyst.ts](netlify/functions/analyst.ts). Never prefix with `VITE_` or store keys in `src/`.
-2. **Environment Setup:** Add `GEMINI_API_KEY` under **Netlify Dashboard → Site configuration → Environment variables**, then **trigger a redeploy** so Netlify injects the variable into the serverless runtime.
-3. **Verification:** Open **09 · AI Business Analyst** at https://choice-broking-intel-2026.netlify.app and run any prompt. Healthy Gemini responses display **`Live Gemini AI (Grounded)`**; fallback mode displays **`Verified Data Engine (Fallback)`**.
+### Netlify Deployment & API Security
+`netlify.toml` builds `npm run build`, publishes `dist/`, and bundles `netlify/functions/`.
+1. Keep `GEMINI_API_KEY` strictly inside **Netlify Site configuration → Environment variables**—never prefix with `VITE_` or store keys in `src/`.
+2. Trigger a redeploy (**Deploys → Trigger deploy → Deploy site** or `npx netlify-cli deploy --prod`) after saving `GEMINI_API_KEY`.
+3. Verify at https://choice-broking-intel-2026.netlify.app under **09 · AI Business Analyst** (`Live Gemini AI (Grounded)` badge when live; `Verified Data Engine (Fallback)` when unavailable).
 
 <details>
-<summary><strong>Repository Structure (Click to Expand)</strong></summary>
+<summary><strong>10 Interactive Modules & Repository Tree (Click to Expand)</strong></summary>
 
 ```text
-├── netlify/functions/analyst.ts    # Server-only Gemini endpoint, timeout & schema validation
+├── netlify/functions/analyst.ts    # Server-only Gemini endpoint, 18s timeout & JSON schema validator
 ├── src/
-│   ├── components/                 # Status badges, collapsible panels, delta tables, India map, glossary
+│   ├── components/                 # Badges, collapsible panels, delta tables, India SVG map, glossary
 │   ├── data/
-│   │   ├── types.ts                # TypeScript domain contracts
-│   │   └── verifiedData.ts         # Verified financial, product, pricing, geo & CX datasets
-│   ├── sections/                   # 10 modular presentation sections (01–10)
+│   │   ├── types.ts                # Strict TypeScript interfaces
+│   │   └── verifiedData.ts         # Audited dataset across 5 brokers (FY24–Mar 2026)
+│   ├── sections/
+│   │   ├── OverviewSection.tsx               # 01–02: Benchmark KPIs, scorecard & peer models
+│   │   ├── BusinessPerformanceSection.tsx    # 03: 4 essential charts + collapsible financial matrix
+│   │   ├── ProductsSection.tsx               # 04: Product parity matrix (APIs, MFs, NBFC, Bonds)
+│   │   ├── PricingSection.tsx                # 05: Brokerage & MTF simulators + tariff deltas
+│   │   ├── GeographySection.tsx              # 06: Interactive India map + 17-hub directory
+│   │   ├── CustomerExperienceSection.tsx     # 07: App ratings, NSE complaints, CSV analyzer & themes
+│   │   ├── GapAndSwotSection.tsx             # 08: Gap cards + evidence-tagged SWOT
+│   │   ├── AiAnalystSection.tsx              # 09: Grounded Gemini AI Business Analyst UI
+│   │   └── RecommendationsSection.tsx        # 10: 4 strategic priorities & labelled KPIs
 │   ├── utils/
-│   │   ├── aiAnalystEngine.ts      # Context retrieval + deterministic fallback engine
-│   │   ├── comparison.ts           # Choice − Peer delta & percentage calculators
-│   │   └── reviewAnalyzer.ts       # Rule-based sentiment/category engine + CSV parser
-│   ├── App.tsx                     # Layout, scroll spy & progress indicator
-│   └── index.css                   # Tailwind v4 configuration
+│   │   ├── aiAnalystEngine.ts      # Context retriever + deterministic rule-based fallback
+│   │   ├── comparison.ts           # Choice − Peer delta & % calculators
+│   │   └── reviewAnalyzer.ts       # Rating/keyword review classifier + CSV importer
+│   ├── App.tsx                     # Continuous scroll presentation, scroll spy & reading progress
+│   └── index.css                   # Tailwind v4 & tabular numerals
 ├── .env.example                    # Placeholder variable documentation (no secrets)
-├── netlify.toml                    # Build, publish & serverless function routing
-└── package-lock.json               # Reproducible lockfile dependencies
+├── netlify.toml                    # Build, publish & serverless function config
+└── package-lock.json               # Reproducible lockfile
 ```
 
 </details>
