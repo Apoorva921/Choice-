@@ -70,7 +70,43 @@ Instead, Choice faces a **digital conversion, pricing perception, and customer-t
 
 ---
 
-## 5. Governance, Evidence Standards & Platform Modules
+## 5. How AI Helps Get & Explain This Information
+
+A major challenge in competitive intelligence is that financial filings, tariff PDFs, exchange complaint tables, branch directories, and customer reviews are scattered across dozens of places. Instead of making management or an interviewer hunt manually across charts and tables, this platform uses a **Retrieval-Grounded AI Business Analyst (Section `09`)** that turns verified project data into an instant Choice-first executive brief.
+
+### What Value AI Adds for Decision-Makers
+- **Instant Cross-Domain Synthesis:** In one question (e.g., *"Why is Zerodha more competitive than Choice in brokerage?"* or *"How can Choice compete with Groww in customer acquisition?"*), AI connects pricing numbers, NSE client conversion rates, MTF interest gaps, and customer complaint ratios into one cohesive answer.
+- **Enforces a Consistent Management Format:** Every AI answer is validated into six structured sections—*(1) Choice's Current Position, (2) Competitor Comparison, (3) Supporting Evidence, (4) Competitive Gap, (5) Recommended Business Action & Why It Matters to Choice, and (6) Key Metric to Track*.
+- **Zero Guesswork ("Insufficient Data" Discipline):** Unlike generic chatbots that fabricate missing metrics, the AI is strictly grounded on retrieved verified records and explicitly returns *"Insufficient verified data to answer this question"* for undisclosed metrics (such as city-by-city client counts, FY25 Choice Equity Broking standalone PAT, or employee headcounts).
+- **Plain-English Executive Delivery:** Technical finance jargon, fee nuances, and entity-scope differences are automatically translated into short, clear bullet points readable in 10 seconds.
+
+### How the AI Pipeline Works Under the Hood
+```text
+User Question (or Management Quick Prompt)
+   │
+   ▼
+1. Context Retriever (src/utils/aiAnalystEngine.ts -> retrieveVerifiedContext)
+   │  Scans src/data/verifiedData.ts for matching financials, pricing,
+   │  products, verified offices, ratings & NSE complaint disclosures
+   ▼
+2. Secure Serverless Gateway (netlify/functions/analyst.ts)
+   │  Reads server-only process.env.GEMINI_API_KEY (never exposed to browser)
+   │  Applies Choice-first grounding rules & accounting comparability guards
+   ▼
+3. Google Gemini Reasoning (gemini-3.5-flash-lite, fallback: gemini-flash-latest)
+   │  Synthesizes structured JSON (temperature 0.2, 18s timeout)
+   │  Validated by isValidStructuredResponse() before UI rendering
+   ▼
+4. Continuous Reliability Fallback (generateChoiceFirstAnalysis)
+      If Gemini hits rate limits, timeouts, or network errors, seamlessly serves
+      grounded answers from the verified rule engine (Verified Data Engine)
+```
+
+- **Note on Customer Review Classification (`Section 07`):** Separate from the Gemini AI Business Analyst, the **Review Analyzer & CSV Upload** (`src/utils/reviewAnalyzer.ts`) uses transparent **star-rating and keyword-matching rules** (not a trained ML/NLP model) to tag sentiment and group feedback into operational categories (*App Stability & Tech*, *Pricing & Hidden Fees*, *Customer Support*, *RM / Advisory Disputes*, *Onboarding & KYC*).
+
+---
+
+## 6. Governance, Evidence Standards & Platform Modules
 
 ### 10-Module Executive Structure (`src/App.tsx`)
 1. **01 · Project Overview** (`OverviewSection.tsx`) — Executive KPIs & Leading/Lagging Scorecard
@@ -92,7 +128,7 @@ Instead, Choice faces a **digital conversion, pricing perception, and customer-t
 
 ---
 
-## 6. Tech Stack & Netlify Deployment Guide
+## 7. Tech Stack & Netlify Deployment Guide
 
 - **Frontend:** React `^18.3.1`, TypeScript `~5.6.2`, Vite `^6.0.5`, Tailwind CSS `^4.0.0`, Recharts `^2.15.0`, Lucide React `^0.468.0`
 - **Serverless AI Backend:** `netlify/functions/analyst.ts` calling Google Gemini (`gemini-3.5-flash-lite` with `gemini-flash-latest` fallback)
